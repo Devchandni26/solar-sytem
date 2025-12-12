@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Solar System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="solar-system">
+    <div class="sun"></div>
+
+    <div class="orbit mercury">
+      <div class="planet"></div>
+    </div>
+
+    <div class="orbit venus">
+      <div class="planet"></div>
+    </div>
+
+    <div class="orbit earth">
+      <div class="planet"></div>
+    </div>
+
+    <div class="orbit mars">
+      <div class="planet"></div>
+    </div>
+
+    <div class="orbit jupiter">
+      <div class="planet"></div>
+    </div>
+
+    <div class="orbit saturn">
+      <div class="planet"></div>
+    </div>
+
+    <div class="orbit uranus">
+      <div class="planet"></div>
+    </div>
+
+    <div class="orbit neptune">
+      <div class="planet"></div>
+    </div>
+  </div>
+  <style>
+    body {
+  margin: 0;
+  height: 100vh;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.solar-system {
+  position: relative;
+  width: 800px;
+  height: 800px;
+}
+
+.sun {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 100px; height: 100px;
+  background: radial-gradient(circle, #ffdd33, #ff9900);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 50px 20px rgba(255,204,51,0.7);
+  animation: sunGlow 2s infinite alternate;
+}
+
+@keyframes sunGlow {
+  0% { box-shadow: 0 0 50px 20px rgba(255,204,51,0.7); }
+  100% { box-shadow: 0 0 80px 30px rgba(255,204,51,0.9); }
+}
+
+.orbit {
+  position: absolute;
+  top: 50%; left: 50%;
+  border: 1px dashed rgba(255,255,255,0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: rotate 10s linear infinite;
+}
+
+.orbit .planet {
+  position: absolute;
+  top: 50%; left: 100%;
+  width: 20px; height: 20px;
+  background: #0ff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Orbit Sizes & Speeds */
+.mercury { width: 120px; height: 120px; animation-duration: 5s; }
+.venus   { width: 180px; height: 180px; animation-duration: 8s; }
+.earth   { width: 240px; height: 240px; animation-duration: 12s; }
+.mars    { width: 300px; height: 300px; animation-duration: 18s; }
+.jupiter { width: 400px; height: 400px; animation-duration: 25s; }
+.saturn  { width: 500px; height: 500px; animation-duration: 30s; }
+.uranus  { width: 600px; height: 600px; animation-duration: 40s; }
+.neptune { width: 700px; height: 700px; animation-duration: 50s; }
+
+/* Orbit Rotation Animation */
+@keyframes rotate {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+  </style>
+</body>
+</html>
